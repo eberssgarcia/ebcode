@@ -33,7 +33,16 @@ Los scripts se cargan con `defer` en el orden declarado en el HTML para que el s
 
 Con Node.js 18 o posterior, ejecuta `node --test` desde la raíz para verificar las rutas locales y las tarjetas de proyectos en ambos idiomas. El sitio se puede visitar sin Node.js.
 
-Para GitHub Pages, selecciona la rama `main` y la carpeta `/docs`. La página 404 usa rutas desde `/ebcode/` para que sus recursos también funcionen al visitar una URL anidada.
+El código fuente está en `main`. [GitHub Pages](https://eberssgarcia.github.io/ebcode/) publica desde la raíz de `gh-pages`. Para actualizar la web, sube los cambios a `main` y publica el contenido de `docs/` en `gh-pages`.
+
+Antes de publicar, ejecuta `git fetch origin` y revisa `git diff --stat origin/gh-pages HEAD:docs`. Si las diferencias corresponden a la actualización, ejecuta estos comandos desde la raíz del repositorio en Bash o Zsh.
+
+```sh
+deployment=$(git commit-tree HEAD:docs -p origin/gh-pages -m "Publicar EBCODE desde $(git rev-parse --short HEAD)") &&
+  git push origin "${deployment}:refs/heads/gh-pages"
+```
+
+Este comando crea un commit con los archivos de `docs/` de la revisión actual y conserva el historial de publicación. Comprueba el resultado en [GitHub Actions](https://github.com/eberssgarcia/ebcode/actions). La página 404 usa rutas desde `/ebcode/` para cargar sus recursos en URLs anidadas.
 
 Ambos idiomas descargan el CV original en español desde `docs/assets/pdf/Eber-Garcia-CV.pdf`. Sustituye ese archivo conservando su nombre. Al publicar el sitio también se publican los datos de contacto incluidos en el PDF.
 
