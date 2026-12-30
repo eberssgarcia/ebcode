@@ -1,0 +1,116 @@
+@media screen {
+  .rail {
+    border-block: 1px solid var(--line);
+    justify-content: space-between;
+    letter-spacing: 0;
+    flex-wrap: nowrap;
+    gap: 16px;
+    padding: 20px 0;
+  }
+  .window {
+    min-width: 0;
+    overflow: hidden;
+    mask-image: linear-gradient(
+      90deg,
+      transparent,
+      #000 4%,
+      #000 96%,
+      transparent
+    );
+  }
+  .belt,
+  .tools,
+  .tools span {
+    display: flex;
+    align-items: center;
+    flex: none;
+    width: max-content;
+  }
+  .belt {
+    animation: slide 36s linear infinite;
+  }
+  .tools span {
+    gap: 11px;
+    font: 700 17px Manrope;
+    margin-right: 54px;
+    color: var(--ink);
+  }
+  .tools img,
+  .tools svg {
+    width: 29px;
+    height: 29px;
+    object-fit: contain;
+  }
+  .tools svg {
+    color: var(--a);
+    fill: none;
+  }
+  .rail button {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    color: var(--ink);
+  }
+  .rail button:hover {
+    color: var(--bg);
+  }
+  .rail button svg {
+    width: 16px;
+    fill: currentColor;
+  }
+  .rail.paused .belt,
+  .window:hover .belt {
+    animation-play-state: paused;
+  }
+  @keyframes slide {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  .tools {
+    padding-left: 24px;
+  }
+  .tools span:last-child {
+    margin-right: 30px;
+  }
+  @media (max-width: 700px) {
+    .rail {
+      gap: 8px;
+      padding: 15px 0;
+    }
+    .tools span {
+      margin-right: 30px;
+      font-size: 14px;
+    }
+    .tools img,
+    .tools svg {
+      width: 24px;
+      height: 24px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .rail button,
+    .tools[aria-hidden] {
+      display: none;
+    }
+    .window {
+      overflow: auto;
+      mask-image: none;
+    }
+    .belt {
+      animation: none;
+    }
+  }
+}
+@media (hover: none) {
+  .window:hover .belt {
+    animation-play-state: running;
+  }
+  .rail.paused .belt {
+    animation-play-state: paused;
+  }
+}

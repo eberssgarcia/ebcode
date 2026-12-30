@@ -45,13 +45,13 @@
     break-after: avoid;
   }
   .cards,
-  #s2 .cards,
-  #s4 .cards {
+  .projects .cards,
+  .education .cards {
     display: block;
   }
   article,
   .timeline article,
-  #s2 .content {
+  .projects .content {
     padding: 4px 0;
     border: none;
     margin: 0;
@@ -66,52 +66,46 @@
     font-size: 11px;
     padding: 2px 5px;
   }
-}
-@media print {
-  #s2 .repo,
+  .projects .repo,
   .symbol,
-  #s4 article:before,
-  #s3 .row {
+  .education article:before,
+  .skills .row {
     display: none !important;
   }
-  #s3 .cards,
-  #s4 .cards,
-  #s5 .cards {
+  .skills .cards,
+  .education .cards,
+  .credentials .cards {
     display: block;
     margin: 0;
     padding: 0;
     border: 0;
   }
-  #s3 article,
-  #s4 article,
-  #s5 article {
+  .skills article,
+  .education article,
+  .credentials article {
     background: none;
     display: block;
     margin: 0;
   }
-  #s4 time {
+  .education time {
     position: static;
   }
-  #s3 .tag {
+  .skills .tag {
     padding: 1px 4px;
     font-size: 11px;
   }
-  #s3 h3,
-  #s4 h3,
-  #s5 h3 {
+  .skills h3,
+  .education h3,
+  .credentials h3 {
     margin: 2px 0;
     font-size: 15px;
   }
-}
-@media print {
   .timeline time svg {
     display: none;
   }
   .company strong {
     margin-right: 8px;
   }
-}
-@media print {
   .roles {
     display: block;
     width: 100%;

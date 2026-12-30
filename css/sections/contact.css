@@ -1,0 +1,83 @@
+#contact {
+  margin: 78px 0 32px;
+  display: grid;
+  align-items: center;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  padding: 5%;
+  gap: 5%;
+  grid-template-columns: 1fr 1fr;
+  border-radius: 22px;
+}
+#contact h2 {
+  font-size: clamp(32px, 3.4vw, 46px);
+  line-height: 1.07;
+  margin: 14px 0;
+}
+#contact p {
+  font-size: 16px;
+  max-width: 40ch;
+  margin: 0;
+}
+.channels {
+  display: grid;
+  min-width: 0;
+}
+.channels svg {
+  flex: none;
+}
+.channels svg:last-child {
+  margin-left: auto;
+}
+#contact .channels a {
+  border: none;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  padding: 18px 10px;
+  justify-content: flex-start;
+  gap: 16px;
+  font-size: 16px;
+}
+#contact .channels a:last-child {
+  border-bottom: none;
+}
+#contact a svg {
+  width: 18px;
+  height: 18px;
+}
+#contact a svg:last-child {
+  color: var(--sub);
+  transition: transform 0.3s;
+}
+#contact a:hover svg:last-child {
+  transform: translate(2px, -2px);
+}
+@media (max-width: 850px) {
+  #contact {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+@media (max-width: 700px) {
+  #contact {
+    margin-top: 44px;
+    padding: 26px 20px;
+  }
+  #contact .channels a {
+    font-size: 14px;
+    padding: 16px 0;
+    gap: 10px;
+  }
+  #contact p {
+    font-size: 15px;
+  }
+  #contact .channels svg {
+    flex-shrink: 0;
+  }
+}
+@media (max-width: 350px) {
+  #contact .channels a {
+    font-size: 12px;
+    gap: 6px;
+  }
+}

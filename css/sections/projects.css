@@ -1,0 +1,62 @@
+.projects article {
+  overflow: hidden;
+  padding: 0;
+}
+.projects article,
+.projects .content {
+  display: flex;
+  flex-direction: column;
+}
+.projects .content {
+  padding: 22px;
+  align-items: flex-start;
+}
+.projects .tag {
+  margin: 0;
+}
+.projects .repo {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  margin-top: auto;
+  font-size: 13px;
+}
+.repo svg {
+  width: 19px;
+  height: 19px;
+}
+.repo svg:last-child {
+  margin-left: auto;
+}
+.projects .stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-bottom: 20px;
+}
+.art {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #c1aeff;
+}
+.art[data-graphic="agent"] {
+  background: #ffbe91;
+}
+.art[data-graphic="api"] {
+  background: #cafa85;
+}
+.art[data-graphic="performance"] {
+  background: #98cdff;
+}
+.art img {
+  width: min(100%, 400px);
+  height: auto;
+  transition: transform 0.5s;
+}
+article:hover .art img {
+  transform: scale(1.08);
+}

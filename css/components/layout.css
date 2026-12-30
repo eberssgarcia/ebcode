@@ -1,0 +1,147 @@
+header {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 82px;
+  padding: 0 max(4.5%, (100% - 1140px)/2);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--line);
+  z-index: 10;
+  transition: height 0.3s;
+}
+.scrolled header {
+  height: 66px;
+}
+header:after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  background: var(--a);
+  width: var(--progress, 0%);
+  height: 2px;
+}
+.logo {
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+.logo:before {
+  content: "//";
+  color: var(--cta);
+  margin-right: 6px;
+  letter-spacing: -3px;
+}
+nav {
+  margin: auto;
+  gap: 22px;
+}
+nav a {
+  font-size: 13px;
+  color: var(--sub);
+}
+header :is(button, #pdf) {
+  padding: 10px 13px;
+  font-size: 13px;
+}
+#menu {
+  display: none;
+}
+footer {
+  padding: 24px 0 40px;
+  color: var(--sub);
+  font-size: 14px;
+}
+@media (max-width: 1210px) {
+  nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 4%;
+    width: 92%;
+    background: var(--paper);
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    max-height: 75dvh;
+    overflow: auto;
+  }
+  nav.open {
+    display: grid;
+  }
+  #menu {
+    display: block;
+  }
+  .logo {
+    margin-right: auto;
+  }
+}
+@media (max-width: 700px) {
+  header {
+    gap: 5px;
+    height: 64px;
+  }
+  .scrolled header {
+    height: 56px;
+  }
+  header :is(button, #pdf) {
+    padding: 9px 10px;
+    font-size: 12px;
+  }
+  .logo {
+    font-size: 17px;
+  }
+  footer.row {
+    gap: 14px;
+  }
+}
+@media (max-width: 380px) {
+  .logo:before {
+    display: none;
+  }
+  header :is(button, #pdf) {
+    padding: 9px 7px;
+    font-size: 11px;
+  }
+}
+@media screen {
+  .hero .actions a,
+  #contact a,
+  footer .top {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    color: var(--ink);
+    background: transparent;
+    border: 1px solid var(--line);
+    transition:
+      color 0.32s,
+      background 0.32s,
+      border-color 0.32s,
+      transform 0.32s;
+  }
+  .hero .actions a:hover,
+  #contact a:hover,
+  footer .top:hover {
+    background: var(--wash);
+    border-color: var(--a);
+    color: var(--a);
+    transform: translateY(-2px);
+  }
+  footer.row {
+    justify-content: space-between;
+    display: flex;
+    border-top: 1px solid var(--line);
+  }
+  footer .top {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    margin: 0;
+  }
+  footer .top svg {
+    width: 20px;
+    height: 20px;
+  }
+}

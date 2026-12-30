@@ -1,0 +1,197 @@
+.hero {
+  position: relative;
+  padding: clamp(54px, 7vw, 100px) 0;
+  isolation: isolate;
+}
+.hero small:before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: var(--cta);
+  border-radius: 50%;
+  margin: 0 12px 1px 4px;
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--cta) 12%, transparent);
+}
+.hero h2 {
+  font-size: clamp(22px, 2.65vw, 36px);
+  letter-spacing: -0.045em;
+}
+.hero p {
+  max-width: min(550px, 53%);
+  font-size: 17px;
+  margin: 20px 0 32px;
+}
+figure {
+  position: absolute;
+  width: 32%;
+  right: 5%;
+  top: 50%;
+  transform: translateY(-50%);
+  aspect-ratio: 1;
+  z-index: -1;
+  background: linear-gradient(140deg, #d2c3ff, #815deb);
+  border-radius: 50%;
+  box-shadow: 0 0 100px #8860f526;
+}
+figure img {
+  width: 100%;
+  border-radius: 50%;
+  position: relative;
+  display: block;
+}
+figure svg {
+  position: absolute;
+  width: 136%;
+  left: -18%;
+  top: -18%;
+  color: var(--a);
+  animation: orbit 60s linear infinite;
+}
+figure b,
+figure span {
+  position: absolute;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  box-shadow: 0 15px 40px #05041a26;
+  animation: float 5s ease-in-out infinite;
+}
+figure b {
+  top: 3%;
+  right: 1%;
+  color: var(--on);
+  background: var(--cta);
+  font: bold 26px monospace;
+  padding: 14px;
+  border-radius: 17px;
+  rotate: 10deg;
+}
+figure span {
+  bottom: 9%;
+  left: -10%;
+  padding: 12px 17px;
+  font: bold 14px monospace;
+  border-radius: 30px;
+  animation-delay: -2s;
+}
+@keyframes orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes float {
+  50% {
+    translate: 0 -10px;
+  }
+}
+.roles {
+  display: grid;
+  align-items: center;
+  width: 57%;
+  text-wrap: balance;
+}
+.roles em {
+  grid-area: 1/1;
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity 0.38s,
+    transform 0.45s;
+}
+.roles em.visible {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.25s;
+}
+.roles em:nth-child(2) {
+  font-size: 0.9em;
+}
+@media (max-width: 850px) {
+  .hero p {
+    max-width: 55%;
+  }
+  .actions {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 700px) {
+  .hero {
+    text-align: center;
+    padding: 32px 0;
+  }
+  figure {
+    position: relative;
+    transform: none;
+    top: auto;
+    right: auto;
+    width: min(51%, 235px);
+    margin: 0 auto 32px;
+  }
+  figure b {
+    font-size: 15px;
+    padding: 10px;
+    border-radius: 11px;
+  }
+  figure span {
+    font-size: 11px;
+    padding: 9px;
+  }
+  .hero h2 {
+    font-size: clamp(17px, 5.6vw, 26px);
+  }
+  .hero p {
+    max-width: 100%;
+    font-size: 15px;
+    margin: 8px 0 22px;
+  }
+  .actions {
+    justify-content: center;
+    gap: 7px;
+  }
+}
+@media screen {
+  .hero .actions .main {
+    background: var(--wash);
+    color: var(--a);
+  }
+  .hero .actions svg {
+    width: 16px;
+    height: 16px;
+  }
+  @media (max-width: 850px) {
+    .hero .roles {
+      font-size: 2.8vw;
+    }
+  }
+  @media (max-width: 700px) {
+    .hero .roles {
+      width: 100%;
+      font-size: 5.4vw;
+      min-height: 2.25em;
+    }
+    .hero .actions a {
+      font-size: 12px;
+      padding: 11px;
+      gap: 6px;
+    }
+  }
+  @media (max-width: 410px) {
+    .hero .actions a {
+      padding: 10px 8px;
+      gap: 5px;
+    }
+    .hero .actions svg {
+      width: 14px;
+      height: 14px;
+    }
+  }
+  @media (max-width: 350px) {
+    .hero .actions a {
+      font-size: 11px;
+      padding: 10px 6px;
+    }
+    .hero .actions {
+      gap: 4px;
+    }
+  }
+}
