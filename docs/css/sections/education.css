@@ -1,0 +1,90 @@
+.education .cards {
+  display: block;
+  border-left: 1px solid var(--line);
+  margin-left: 11px;
+  padding-left: 30px;
+}
+.education article {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin-bottom: 14px;
+}
+.education article:before {
+  content: "";
+  position: absolute;
+  left: -38px;
+  width: 11px;
+  height: 11px;
+  background: var(--tone);
+  border-radius: 50%;
+  box-shadow: 0 0 0 5px var(--bg);
+}
+.education time {
+  color: var(--tone);
+  white-space: nowrap;
+}
+.education em,
+.credentials em {
+  font-size: 14px;
+  color: var(--sub);
+}
+.credentials article {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.credentials h3 {
+  font-size: 19px;
+  line-height: 1.35;
+  margin: 5px 0;
+}
+.credentials small {
+  color: var(--tone);
+  text-transform: uppercase;
+  font-size: 11px;
+}
+.credentials .symbol {
+  border-radius: 50%;
+  height: 58px;
+  width: 58px;
+}
+@media (max-width: 930px) {
+  .credentials .cards {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 700px) {
+  .education article {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .education .content {
+    flex-basis: 100%;
+  }
+  .education time {
+    position: absolute;
+    top: 30px;
+    right: 16px;
+  }
+  .education h3,
+  .credentials h3 {
+    font-size: 17px;
+  }
+  .credentials article {
+    gap: 12px;
+  }
+  .credentials .symbol {
+    width: 42px;
+    height: 42px;
+  }
+  .education .cards {
+    padding-left: 20px;
+  }
+  .education article:before {
+    left: -27px;
+    top: 34px;
+  }
+}

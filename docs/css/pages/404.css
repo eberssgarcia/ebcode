@@ -1,5 +1,3 @@
-body:not(.dark) { --bg:#efefea; --paper:#f8f8f4; --cta:#6553a7; }
-header { border-bottom:1px solid var(--line); }
 .logo { margin-right:auto; }
 section { text-align:center; padding:48px 0; }
 main { min-height:100svh; display:grid; align-items:center; }

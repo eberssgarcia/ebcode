@@ -34,24 +34,38 @@
         }
       }
     </script>
-    <link rel="stylesheet" href="css/normalize.css" />
+    <link rel="stylesheet" href="css/vendor/normalize.css" />
     <link rel="stylesheet" href="css/base.css" />
-    <link rel="stylesheet" href="css/cards.css" />
-    <link rel="stylesheet" href="css/experience-contact.css" />
-    <link rel="stylesheet" href="css/theme.css" />
-    <link rel="stylesheet" href="css/print.css" />
-    <script defer src="data/cv.js"></script>
-    <script defer src="js/shared.js"></script>
-    <script defer src="js/graphics.js"></script>
-    <script defer src="js/sections.js"></script>
-    <script defer src="js/motion.js"></script>
-    <script defer src="js/app.js"></script>
+    <link rel="stylesheet" href="css/components/layout.css" />
+    <link rel="stylesheet" href="css/components/cards.css" />
+    <link rel="stylesheet" href="css/components/tools.css" />
+    <link rel="stylesheet" href="css/sections/hero.css" />
+    <link rel="stylesheet" href="css/sections/experience.css" />
+    <link rel="stylesheet" href="css/sections/projects.css" />
+    <link rel="stylesheet" href="css/sections/skills.css" />
+    <link rel="stylesheet" href="css/sections/education.css" />
+    <link rel="stylesheet" href="css/sections/contact.css" />
+    <link rel="stylesheet" href="css/pages/print.css" />
+
+    <script defer src="data/profile.js"></script>
+    <script defer src="data/experience.js"></script>
+    <script defer src="data/projects.js"></script>
+    <script defer src="data/skills.js"></script>
+    <script defer src="data/education.js"></script>
+    <script defer src="data/credentials.js"></script>
+    <script defer src="js/core/ui.js"></script>
+    <script defer src="js/components/graphics.js"></script>
+    <script defer src="js/components/sections.js"></script>
+    <script defer src="js/components/tools.js"></script>
+    <script defer src="js/components/navigation.js"></script>
+    <script defer src="js/components/motion.js"></script>
+    <script defer src="js/pages/home.js"></script>
   </head>
   <body class="dark">
     <main>
       <header>
         <a class="logo" href="#home">EB<i>CODE</i></a>
-        <nav></nav>
+        <nav id="navigation"></nav>
         <button id="language" aria-label="Español / English"></button
         ><button id="theme">☀</button>
         <a
@@ -60,7 +74,7 @@
           href="assets/pdf/Eber-Garcia-CV.pdf"
           download="Eber-Garcia-CV.pdf"
           >CV/PDF ↓</a
-        ><button id="menu" aria-label="Menu">☰</button>
+        ><button id="menu" aria-controls="navigation" aria-expanded="false" aria-label="Menú">☰</button>
       </header>
       <div class="hero" id="home">
         <figure>
@@ -169,7 +183,7 @@
       <div id="sections"></div>
       <section id="contact">
         <div>
-          <small>06 / <span data-label="CONTACTO|CONTACT"></span></small>
+          <small><span id="contact-number">06</span> / <span data-label="CONTACTO|CONTACT"></span></small>
           <h2 data-label="¿Trabajamos juntos?|Let’s work together."><i></i></h2>
           <p
             data-label="Escríbeme para hablar de una oportunidad laboral o de tu próximo proyecto.|Get in touch about a role or your next project."

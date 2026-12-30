@@ -11,14 +11,14 @@ html {
   scroll-behavior: smooth;
 }
 body {
-  --bg: #f7f8fb;
-  --paper: #fff;
-  --ink: #12141d;
-  --sub: #505569;
-  --line: #dbdde7;
-  --a: #6041ce;
-  --wash: #eeeaff;
-  --cta: #5b3dd4;
+  --bg: #efefea;
+  --paper: #f8f8f4;
+  --line: #d8d9d3;
+  --ink: #20232b;
+  --sub: #535864;
+  --a: #624db0;
+  --wash: #e9e6f2;
+  --cta: #6553a7;
   --on: white;
   margin: 0;
   background: var(--bg);
@@ -76,52 +76,10 @@ footer,
   align-items: center;
   gap: 12px;
 }
-header {
-  position: fixed;
-  inset: 0 0 auto;
-  height: 82px;
-  padding: 0 max(4.5%, (100% - 1140px)/2);
-  background: color-mix(in srgb, var(--bg) 88%, transparent);
-  backdrop-filter: blur(20px);
-  z-index: 10;
-  transition: height 0.3s;
-}
-.scrolled header {
-  height: 66px;
-  box-shadow: 0 1px var(--line);
-}
-header:after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  background: var(--a);
-  width: var(--progress, 0%);
-  height: 2px;
-}
-.logo {
-  font-size: 21px;
-  font-weight: 800;
-  letter-spacing: -1px;
-}
-.logo:before {
-  content: "//";
-  color: var(--cta);
-  margin-right: 6px;
-  letter-spacing: -3px;
-}
 i,
 em {
   font-style: normal;
   color: var(--a);
-}
-nav {
-  margin: auto;
-  gap: 22px;
-}
-nav a {
-  font-size: 13px;
-  color: var(--sub);
 }
 header :is(button, #pdf),
 .actions a,
@@ -131,14 +89,11 @@ header :is(button, #pdf),
   border: 1px solid var(--line);
   white-space: nowrap;
 }
-header :is(button, #pdf) {
-  padding: 10px 13px;
-  font-size: 13px;
-}
-.main {
+a.main,
+#pdf {
   background: var(--cta);
   color: var(--on);
-  border-color: transparent !important;
+  border-color: transparent;
 }
 .actions a:hover,
 button:hover,
@@ -148,14 +103,6 @@ button:hover,
   background: var(--a);
   color: var(--bg);
 }
-#menu {
-  display: none;
-}
-.hero {
-  position: relative;
-  padding: clamp(54px, 7vw, 100px) 0;
-  isolation: isolate;
-}
 small,
 time,
 .mark,
@@ -163,16 +110,6 @@ time,
   font: 600 12px/1.5 monospace;
   letter-spacing: 1px;
   color: var(--a);
-}
-.hero small:before {
-  content: "";
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  background: var(--cta);
-  border-radius: 50%;
-  margin: 0 12px 1px 4px;
-  box-shadow: 0 0 0 5px color-mix(in srgb, var(--cta) 12%, transparent);
 }
 h1,
 h2,
@@ -191,82 +128,10 @@ h1 {
 h1 i {
   color: var(--cta);
 }
-.hero h2 {
-  font-size: clamp(22px, 2.65vw, 36px);
-  letter-spacing: -0.045em;
-}
 p {
   color: var(--sub);
   white-space: pre-line;
   margin: 12px 0 18px;
-}
-.hero p {
-  max-width: min(550px, 53%);
-  font-size: 17px;
-  margin: 20px 0 32px;
-}
-figure {
-  position: absolute;
-  width: 32%;
-  right: 5%;
-  top: 50%;
-  transform: translateY(-50%);
-  aspect-ratio: 1;
-  z-index: -1;
-  background: linear-gradient(140deg, #d2c3ff, #815deb);
-  border-radius: 50%;
-  box-shadow: 0 0 100px #8860f526;
-}
-img {
-  width: 100%;
-  border-radius: 50%;
-  position: relative;
-  display: block;
-}
-figure svg {
-  position: absolute;
-  width: 136%;
-  left: -18%;
-  top: -18%;
-  color: var(--a);
-  animation: orbit 60s linear infinite;
-}
-figure b,
-figure span {
-  position: absolute;
-  background: var(--paper);
-  border: 1px solid var(--line);
-  box-shadow: 0 15px 40px #05041a26;
-  animation: float 5s ease-in-out infinite;
-}
-figure b {
-  top: 3%;
-  right: 1%;
-  color: var(--on);
-  background: var(--cta);
-  font: bold 26px monospace;
-  padding: 14px;
-  border-radius: 17px;
-  rotate: 10deg;
-}
-figure span {
-  bottom: 9%;
-  left: -10%;
-  padding: 12px 17px;
-  font: bold 14px monospace;
-  border-radius: 30px;
-  animation-delay: -2s;
-}
-.rail {
-  border-block: 1px solid var(--line);
-  padding: 22px 0;
-  justify-content: space-between;
-  color: var(--sub);
-  font-size: 14px;
-  letter-spacing: 0;
-}
-.rail i {
-  font-size: 20px;
 }
 section {
   padding-top: 76px;
@@ -283,43 +148,6 @@ h2 small {
   vertical-align: middle;
   margin-right: 18px;
 }
-article {
-  background: var(--paper);
-  border: 1px solid var(--line);
-  border-radius: 22px;
-  padding: 26px;
-  color: inherit;
-}
-article {
-  transition:
-    transform 0.3s,
-    border-color 0.3s;
-  break-inside: avoid;
-}
-article:hover {
-  transform: translateY(-4px);
-  border-color: var(--a);
-}
-.timeline article {
-  position: relative;
-  display: flex;
-  gap: 22px;
-  margin: 14px 0;
-}
-.mark {
-  background: var(--wash);
-  border-radius: 15px;
-  display: grid;
-  place-items: center;
-  width: 56px;
-  height: 56px;
-  flex: none;
-  font-size: 18px;
-}
-.content {
-  min-width: 0;
-  flex: 1;
-}
 .row {
   justify-content: space-between;
   flex-wrap: wrap;
@@ -330,85 +158,6 @@ time {
 h3 {
   font-size: 22px;
   letter-spacing: -0.04em;
-}
-.tag {
-  display: inline-block;
-  font-size: 13px;
-  padding: 5px 11px;
-  background: var(--bg);
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  margin: 6px 6px 0 0;
-}
-.cards {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-}
-.cards .mark {
-  display: none;
-}
-#s2 .cards,
-#s4 .cards {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-#s2 article {
-  overflow: hidden;
-  padding: 0;
-}
-#s2 .content {
-  padding: 22px;
-}
-.art {
-  background: #c1aeff;
-  color: #24184d;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-}
-article:nth-child(2n) .art {
-  background: #cafa85;
-  color: #1e3916;
-}
-article:nth-child(3n) .art {
-  background: #98cdff;
-  color: #102b53;
-}
-.art svg {
-  width: 100%;
-  transition: transform 0.5s;
-}
-article:hover svg {
-  transform: scale(1.08);
-}
-#contact {
-  background:
-    radial-gradient(ellipse at bottom, #8c6cff45, transparent 75%), var(--wash);
-  border-radius: 28px;
-  padding: 70px 16px;
-  text-align: center;
-  margin: 78px 0 32px;
-}
-#contact h2 {
-  margin: 16px auto 28px;
-}
-footer {
-  padding: 24px 0 40px;
-  color: var(--sub);
-  font-size: 14px;
-}
-footer a {
-  margin-left: 16px;
-}
-@keyframes orbit {
-  to {
-    transform: rotate(360deg);
-  }
-}
-@keyframes float {
-  50% {
-    translate: 0 -10px;
-  }
 }
 @keyframes enter {
   from {
@@ -423,128 +172,19 @@ footer a {
 .arrive {
   animation: enter 0.6s ease-out backwards;
 }
-@media (max-width: 1210px) {
-  nav {
-    display: none;
-    position: absolute;
-    top: 100%;
-    left: 4%;
-    width: 92%;
-    background: var(--paper);
-    padding: 20px;
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    max-height: 75dvh;
-    overflow: auto;
-  }
-  nav.open {
-    display: grid;
-  }
-  #menu {
-    display: block;
-  }
-  .logo {
-    margin-right: auto;
-  }
-}
-@media (max-width: 850px) {
-  #s2 .cards,
-  #s4 .cards,
-  .cards {
-    grid-template-columns: 1fr;
-  }
-  .art svg {
-    max-width: 400px;
-  }
-  .rail {
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-  .rail i {
-    font-size: 12px;
-  }
-  .hero p {
-    max-width: 55%;
-  }
-  .actions {
-    flex-wrap: wrap;
-  }
-}
 @media (max-width: 700px) {
-  header {
-    gap: 5px;
-    height: 64px;
-  }
-  .scrolled header {
-    height: 56px;
-  }
-  header :is(button, #pdf) {
-    padding: 9px 10px;
-    font-size: 12px;
-  }
-  .logo {
-    font-size: 17px;
-  }
   main {
     padding-top: 66px;
-  }
-  .hero {
-    text-align: center;
-    padding: 32px 0;
-  }
-  figure {
-    position: relative;
-    transform: none;
-    top: auto;
-    right: auto;
-    width: min(51%, 235px);
-    margin: 0 auto 32px;
-  }
-  figure b {
-    font-size: 15px;
-    padding: 10px;
-    border-radius: 11px;
-  }
-  figure span {
-    font-size: 11px;
-    padding: 9px;
   }
   h1 {
     font-size: clamp(42px, 13.8vw, 77px);
     margin: 10px 0;
-  }
-  .hero h2 {
-    font-size: clamp(17px, 5.6vw, 26px);
-  }
-  .hero p {
-    max-width: 100%;
-    font-size: 15px;
-    margin: 16px 0 22px;
-  }
-  .actions {
-    justify-content: center;
-    gap: 6px;
-  }
-  .actions a {
-    font-size: 13px;
-    padding: 11px 13px;
-  }
-  .rail {
-    font-size: 12px;
-    gap: 9px;
-    padding: 16px 0;
   }
   section {
     padding-top: 44px;
   }
   section h2 {
     margin-bottom: 20px;
-  }
-  article {
-    padding: 18px;
-  }
-  .mark {
-    display: none;
   }
   h3 {
     font-size: 19px;
@@ -554,23 +194,6 @@ footer a {
   }
   p {
     font-size: 15px;
-  }
-  footer.row {
-    justify-content: center;
-    gap: 14px;
-  }
-}
-@media (max-width: 380px) {
-  .logo:before {
-    display: none;
-  }
-  header :is(button, #pdf) {
-    padding: 9px 7px;
-    font-size: 11px;
-  }
-  .actions a {
-    padding: 10px;
-    font-size: 12px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
